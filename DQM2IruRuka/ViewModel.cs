@@ -15,12 +15,12 @@ namespace DQM2IruRuka
 
 		public String ItemFilter { get; set; } = String.Empty;
 		private List<Item> AllItems = new List<Item>();
-		public Info Info { get; private set; } = Info.Instance();
-		public General General { get; set; } = new();
-		public ObservableCollection<Item> Items { get; private set; } = new ObservableCollection<Item>();
-		public ObservableCollection<Egg> Eggs { get; private set; } = new ObservableCollection<Egg>();
-		public ObservableCollection<Weapon> Weapons { get; private set; } = new ObservableCollection<Weapon>();
-		public ObservableCollection<Monster> Monsters { get; private set; } = new ObservableCollection<Monster>();
+		public Info Info { get; init; } = Info.Instance();
+		public General General { get; init; } = new();
+		public ObservableCollection<Item> Items { get; init; } = new ObservableCollection<Item>();
+		public ObservableCollection<Egg> Eggs { get; init; } = new ObservableCollection<Egg>();
+		public ObservableCollection<Weapon> Weapons { get; init; } = new ObservableCollection<Weapon>();
+		public ObservableCollection<Monster> Monsters { get; init; } = new ObservableCollection<Monster>();
 
 		public ViewModel()
 		{
