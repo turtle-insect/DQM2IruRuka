@@ -13,7 +13,15 @@ namespace DQM2IruRuka
 		public ICommand ImportFileCommand { get; init; }
 		public ICommand ExportFileCommand { get; init; }
 
-		public String ItemFilter { get; set; } = String.Empty;
+		public String ItemFilter
+		{
+			get;
+			set
+			{
+				field = value;
+				FilterItem();
+			}
+		} = String.Empty;
 		private List<Item> AllItems = new();
 		public Info Info { get; init; } = Info.Instance();
 		public General General { get; init; } = new();
@@ -40,11 +48,13 @@ namespace DQM2IruRuka
 		{
 			General.Refresh();
 
+
 			AllItems.Clear();
 			foreach (var itemInfo in Info.Instance().Item)
 			{
 				AllItems.Add(new Item(0x136 + (itemInfo.Value - 1) * 2, itemInfo.Value));
 			}
+			ItemFilter = String.Empty;
 			FilterItem();
 
 			{
@@ -122,7 +132,7 @@ namespace DQM2IruRuka
 			Initialize();
 		}
 
-		public void FilterItem()
+		private void FilterItem()
 		{
 			Items.Clear();
 			foreach (var item in AllItems)

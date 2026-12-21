@@ -297,7 +297,7 @@
 				<DockPanel>
 					<DockPanel DockPanel.Dock="Top">
 						<Label DockPanel.Dock="Left" Content="Filter"/>
-						<TextBox DockPanel.Dock="Right" Text="{Binding ItemFilter, UpdateSourceTrigger=PropertyChanged}" TextChanged="TextBoxItemFilter_TextChanged"/>
+						<TextBox DockPanel.Dock="Right" Text="{Binding ItemFilter, UpdateSourceTrigger=PropertyChanged}"/>
 					</DockPanel>
 					<ListBox DockPanel.Dock="Bottom" ItemsSource="{Binding Items}">
 						<ListBox.Resources>
