@@ -14,13 +14,13 @@ namespace DQM2IruRuka
 		public ICommand ExportFileCommand { get; init; }
 
 		public String ItemFilter { get; set; } = String.Empty;
-		private List<Item> AllItems = new List<Item>();
+		private List<Item> AllItems = new();
 		public Info Info { get; init; } = Info.Instance();
 		public General General { get; init; } = new();
-		public ObservableCollection<Item> Items { get; init; } = new ObservableCollection<Item>();
-		public ObservableCollection<Egg> Eggs { get; init; } = new ObservableCollection<Egg>();
-		public ObservableCollection<Weapon> Weapons { get; init; } = new ObservableCollection<Weapon>();
-		public ObservableCollection<Monster> Monsters { get; init; } = new ObservableCollection<Monster>();
+		public ObservableCollection<Item> Items { get; init; } = new();
+		public ObservableCollection<Egg> Eggs { get; init; } = new();
+		public ObservableCollection<Weapon> Weapons { get; init; } = new();
+		public ObservableCollection<Monster> Monsters { get; init; } = new();
 
 		public ViewModel()
 		{
