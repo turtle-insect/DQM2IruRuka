@@ -43,6 +43,12 @@ namespace DQM2IruRuka
 			GrandMother_M = new Number(address + 134, 2);
 		}
 
+		public uint Index
+		{
+			get => SaveData.Instance().ReadNumber(mAddress + 28, 4);
+			set => SaveData.Instance().WriteNumber(mAddress + 28, 4, value);
+		}
+
 		public uint Lv
 		{
 			get { return SaveData.Instance().ReadNumber(mAddress + 72, 1); }

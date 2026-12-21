@@ -12,6 +12,7 @@ namespace DQM2IruRuka
 		public ICommand SaveFileCommand { get; init; }
 		public ICommand ImportFileCommand { get; init; }
 		public ICommand ExportFileCommand { get; init; }
+		public ICommand CopyMonsterCommand { get; init; }
 
 		public String ItemFilter
 		{
@@ -28,6 +29,8 @@ namespace DQM2IruRuka
 		public ObservableCollection<Item> Items { get; init; } = new();
 		public ObservableCollection<Egg> Eggs { get; init; } = new();
 		public ObservableCollection<Weapon> Weapons { get; init; } = new();
+		private uint maxMonsterIndex = 0;
+		public int SelectMonsterIndex { get; set; } = -1;
 		public ObservableCollection<Monster> Monsters { get; init; } = new();
 
 		public ViewModel()
@@ -37,6 +40,7 @@ namespace DQM2IruRuka
 			SaveFileCommand = new RelayCommand(SaveFile, _ => true);
 			ImportFileCommand = new RelayCommand(ImportFile, _ => true);
 			ExportFileCommand = new RelayCommand(ExportFile, _ => true);
+			CopyMonsterCommand = new RelayCommand(CopyMonster, _ => true);
 		}
 
 		public void LoadFile(String filename)
@@ -76,11 +80,13 @@ namespace DQM2IruRuka
 			}
 
 			Monsters.Clear();
+			SelectMonsterIndex = -1;
 			for (uint index = 0; index < 500; index++)
 			{
 				Monster monster = new Monster(0x4580 + index * 220);
 				if (monster.Type == 0) continue;
 
+				if (monster.Index > maxMonsterIndex) maxMonsterIndex = monster.Index;
 				Monsters.Add(monster);
 			}
 		}
@@ -140,6 +146,22 @@ namespace DQM2IruRuka
 				String name = Info.Instance().Search(Info.Instance().Item, item.ID)?.Name;
 				if (name?.IndexOf(ItemFilter) != -1) Items.Add(item);
 			}
+		}
+
+		private void CopyMonster(Object? parameter)
+		{
+			if (SelectMonsterIndex < 0) return;
+			if (SelectMonsterIndex >= Monsters.Count) return;
+			if (Monsters.Count >= 500) return;
+
+			uint address = 0x4580 + (uint)Monsters.Count * 220;
+			SaveData.Instance().Copy(0x4580 + (uint)SelectMonsterIndex * 220, address, 220);
+			Monster monster = new Monster(address);
+			monster.Index = ++maxMonsterIndex;
+			Monsters.Add(monster);
+
+			// Total Count
+			SaveData.Instance().WriteNumber(0xDC, 4, (uint)Monsters.Count);
 		}
 	}
 }
