@@ -18,14 +18,12 @@
 	<DockPanel>
 		<Menu DockPanel.Dock="Top">
 			<MenuItem Header="File">
-				<MenuItem Header="Open..." Click="MenuItemFileOpen_Click"/>
-				<MenuItem Header="Force Open..." Click="MenuItemFileForceOpen_Click"/>
-				<MenuItem Header="Save" Click="MenuItemFileSave_Click"/>
+				<MenuItem Header="Open..." Command="{Binding OpenFileCommand}"/>
+				<MenuItem Header="Force Open..." Command="{Binding ForceOpenFileCommand}"/>
+				<MenuItem Header="Save" Command="{Binding SaveFileCommand}"/>
 				<Separator/>
-				<MenuItem Header="Import" Click="MenuItemFileImport_Click"/>
-				<MenuItem Header="Export" Click="MenuItemFileExport_Click"/>
-				<Separator/>
-				<MenuItem Header="Exit" Click="MenuItemFileExit_Click"/>
+				<MenuItem Header="Import" Command="{Binding ImportFileCommand}"/>
+				<MenuItem Header="Export" Command="{Binding ExportFileCommand}"/>
 			</MenuItem>
 		</Menu>
 		<TabControl>
@@ -56,41 +54,41 @@
 						<ColumnDefinition/>
 					</Grid.ColumnDefinitions>
 					<Label Content="Name"/>
-					<Label Grid.Column="1" Content="{Binding Name}"/>
+					<Label Grid.Column="1" Content="{Binding General.Name}"/>
 					<Label Grid.Row="1" Content="Money"/>
-					<TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Money, UpdateSourceTrigger=PropertyChanged}"/>
+					<TextBox Grid.Row="1" Grid.Column="1" Text="{Binding General.Money, UpdateSourceTrigger=PropertyChanged}"/>
 					<Label Grid.Row="2" Content="Bank"/>
-					<TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Bank, UpdateSourceTrigger=PropertyChanged}"/>
+					<TextBox Grid.Row="2" Grid.Column="1" Text="{Binding General.Bank, UpdateSourceTrigger=PropertyChanged}"/>
 					<Label Grid.Row="4" Content="Mini Medal (have)"/>
-					<TextBox Grid.Row="4" Grid.Column="1" Text="{Binding MiniMedalHave, UpdateSourceTrigger=PropertyChanged}"/>
+					<TextBox Grid.Row="4" Grid.Column="1" Text="{Binding General.MiniMedalHave, UpdateSourceTrigger=PropertyChanged}"/>
 					<Label Grid.Row="5" Content="Mini Medal (pass)"/>
-					<TextBox Grid.Row="5" Grid.Column="1" Text="{Binding MiniMedalPass, UpdateSourceTrigger=PropertyChanged}"/>
+					<TextBox Grid.Row="5" Grid.Column="1" Text="{Binding General.MiniMedalPass, UpdateSourceTrigger=PropertyChanged}"/>
 					<Label Grid.Row="6" Content="Battle Win"/>
-					<TextBox Grid.Row="6" Grid.Column="1" Text="{Binding BattleWin, UpdateSourceTrigger=PropertyChanged}"/>
+					<TextBox Grid.Row="6" Grid.Column="1" Text="{Binding General.BattleWin, UpdateSourceTrigger=PropertyChanged}"/>
 					<Label Grid.Row="7" Content="Scout"/>
-					<TextBox Grid.Row="7" Grid.Column="1" Text="{Binding Scout, UpdateSourceTrigger=PropertyChanged}"/>
+					<TextBox Grid.Row="7" Grid.Column="1" Text="{Binding General.Scout, UpdateSourceTrigger=PropertyChanged}"/>
 					<Label Grid.Row="8" Content="Alignment"/>
-					<TextBox Grid.Row="8" Grid.Column="1" Text="{Binding Alignment, UpdateSourceTrigger=PropertyChanged}"/>
+					<TextBox Grid.Row="8" Grid.Column="1" Text="{Binding General.Alignment, UpdateSourceTrigger=PropertyChanged}"/>
 					<Label Grid.Row="9" Content="Cooperation"/>
-					<TextBox Grid.Row="9" Grid.Column="1" Text="{Binding Cooperation, UpdateSourceTrigger=PropertyChanged}"/>
+					<TextBox Grid.Row="9" Grid.Column="1" Text="{Binding General.Cooperation, UpdateSourceTrigger=PropertyChanged}"/>
 					<Label Grid.Row="10" Content="Key"/>
-					<TextBox Grid.Row="10" Grid.Column="1" Text="{Binding Key, UpdateSourceTrigger=PropertyChanged}"/>
+					<TextBox Grid.Row="10" Grid.Column="1" Text="{Binding General.Key, UpdateSourceTrigger=PropertyChanged}"/>
 					<Label Grid.Row="11" Content="Clear"/>
-					<TextBox Grid.Row="11" Grid.Column="1" Text="{Binding Clear, UpdateSourceTrigger=PropertyChanged}"/>
+					<TextBox Grid.Row="11" Grid.Column="1" Text="{Binding General.Clear, UpdateSourceTrigger=PropertyChanged}"/>
 					<Label Grid.Row="13" Content="Dress"/>
 					<ComboBox Grid.Row="13" Grid.Column="1"
-							  ItemsSource="{Binding Info.Dress}" DisplayMemberPath="Name" SelectedIndex="{Binding Dress}"/>
+							  ItemsSource="{Binding Info.Dress}" DisplayMemberPath="Name" SelectedIndex="{Binding General.Dress}"/>
 
 					<Label Grid.Column="3" Content="Passing"/>
-					<TextBox Grid.Column="4" Text="{Binding Passing, UpdateSourceTrigger=PropertyChanged}"/>
+					<TextBox Grid.Column="4" Text="{Binding General.Passing, UpdateSourceTrigger=PropertyChanged}"/>
 					<Label Grid.Row="1" Grid.Column="3" Content="Passing Win"/>
-					<TextBox Grid.Row="1" Grid.Column="4" Text="{Binding PassingWin, UpdateSourceTrigger=PropertyChanged}"/>
+					<TextBox Grid.Row="1" Grid.Column="4" Text="{Binding General.PassingWin, UpdateSourceTrigger=PropertyChanged}"/>
 					<Label Grid.Row="2" Grid.Column="3" Content="Masters GP Rank"/>
-					<TextBox Grid.Row="2" Grid.Column="4" Text="{Binding MastersGPRank, UpdateSourceTrigger=PropertyChanged}"/>
+					<TextBox Grid.Row="2" Grid.Column="4" Text="{Binding General.MastersGPRank, UpdateSourceTrigger=PropertyChanged}"/>
 					<Label Grid.Row="3" Grid.Column="3" Content="Masters GP Join"/>
-					<TextBox Grid.Row="3" Grid.Column="4" Text="{Binding MastersGPJoin, UpdateSourceTrigger=PropertyChanged}"/>
+					<TextBox Grid.Row="3" Grid.Column="4" Text="{Binding General.MastersGPJoin, UpdateSourceTrigger=PropertyChanged}"/>
 					<Label Grid.Row="4" Grid.Column="3" Content="WiFi Dan Point"/>
-					<TextBox Grid.Row="4" Grid.Column="4" Text="{Binding WiFiDanPoint, UpdateSourceTrigger=PropertyChanged}"/>
+					<TextBox Grid.Row="4" Grid.Column="4" Text="{Binding General.WiFiDanPoint, UpdateSourceTrigger=PropertyChanged}"/>
 				</Grid>
 			</TabItem>
 			<TabItem Header="Monster">

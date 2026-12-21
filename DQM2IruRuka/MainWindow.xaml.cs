@@ -24,43 +24,10 @@ namespace DQM2IruRuka
 			String[] files = e.Data.GetData(DataFormats.FileDrop) as String[];
 			if (files == null) return;
 
-			FileOpen(files[0], false);
-		}
+			ViewModel vm = DataContext as ViewModel;
+			if (vm == null) return;
 
-		private void MenuItemFileOpen_Click(object sender, RoutedEventArgs e)
-		{
-			FileOpen(false);
-		}
-
-		private void MenuItemFileForceOpen_Click(object sender, RoutedEventArgs e)
-		{
-			FileOpen(true);
-		}
-
-		private void MenuItemFileSave_Click(object sender, RoutedEventArgs e)
-		{
-			SaveData.Instance().Save();
-		}
-
-		private void MenuItemFileImport_Click(object sender, RoutedEventArgs e)
-		{
-			var dlg = new OpenFileDialog();
-			if (dlg.ShowDialog() == false) return;
-
-			SaveData.Instance().Import(dlg.FileName);
-		}
-
-		private void MenuItemFileExport_Click(object sender, RoutedEventArgs e)
-		{
-			var dlg = new SaveFileDialog();
-			if (dlg.ShowDialog() == false) return;
-
-			SaveData.Instance().Export(dlg.FileName);
-		}
-
-		private void MenuItemFileExit_Click(object sender, RoutedEventArgs e)
-		{
-			Close();
+			vm.LoadFile(files[0]);
 		}
 
 		private void TextBoxItemFilter_TextChanged(object sender, TextChangedEventArgs e)
@@ -124,23 +91,6 @@ namespace DQM2IruRuka
 			if (weapon == null) return;
 
 			weapon.Option3 = Choice(ChoiceWindow.eType.eOption, weapon.Option3);
-		}
-
-		private void FileOpen(bool force)
-		{
-			var dlg = new OpenFileDialog();
-			if (dlg.ShowDialog() == false) return;
-			FileOpen(dlg.FileName, force);
-		}
-
-		private void FileOpen(String filename, bool force)
-		{
-			if (SaveData.Instance().Open(filename, force) == false)
-			{
-				MessageBox.Show("CheckSum Error", "File Open", MessageBoxButton.OK, MessageBoxImage.Error);
-				return;
-			}
-			DataContext = new ViewModel();
 		}
 
 		private uint Choice(ChoiceWindow.eType type, uint id)
