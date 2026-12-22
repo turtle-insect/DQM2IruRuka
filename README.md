@@ -8,7 +8,7 @@ https://www.jp.square-enix.com/game/detail/dqm2/
 
 # 実行に必要
 * Windows マシン
-* [.NET 10](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)の導入
+* [.NET 11](https://dotnet.microsoft.com/en-us/download/dotnet/11.0)の導入
 * セーブデータの吸い出し
 * セーブデータの書き戻し
 
